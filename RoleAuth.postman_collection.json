@@ -1,0 +1,462 @@
+{
+  "info": {
+    "_postman_id": "ae2c162d-1f8e-4335-9711-009992b0cd7b",
+    "name": "RoleAuth",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "47354891"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "registerUser",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"userName\":\"aniket12\",\r\n    \"fullName\":\"Aniket Kumar\",\r\n    \"email\":\"aniket12@gmail.com\",\r\n    \"password\":\"12345678\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/auth/register",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\":\"admin@example.com\",\r\n    \"password\":\"Admin@123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Product",
+      "item": [
+        {
+          "name": "Product create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5OGQ4ZDE3MzczNDllMjUxZDE3ZWUxZiIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzcwODg2NDkxLCJleHAiOjE3NzE0OTEyOTF9.uaXt2pIfrxe3MafDh99gmAzVp5p9WZd9vGCC0eC7HTg",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "tubelight",
+                  "type": "text",
+                  "uuid": "9b58d338-6c87-42b2-8a07-3806a3d71b73"
+                },
+                {
+                  "key": "description",
+                  "value": "bright tubelightEver ",
+                  "type": "text",
+                  "uuid": "7c702605-c065-4d2a-b4e2-cfaa20056894"
+                },
+                {
+                  "key": "price",
+                  "value": "4000",
+                  "type": "text",
+                  "uuid": "a00cb1f7-8d0c-4b39-bef5-46c2205a428b"
+                },
+                {
+                  "key": "category",
+                  "value": "electronics",
+                  "type": "text",
+                  "uuid": "e1ee3e83-1756-406a-b7d3-472b6ec05ad1"
+                },
+                {
+                  "key": "coverImage",
+                  "type": "file",
+                  "uuid": "55e4268a-1013-4766-8d1a-5c83901ba739",
+                  "fileUploadError": "",
+                  "src": "/C:/Users/Lenovo/Downloads/images.jpg"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/products",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "v1",
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SellerProduct",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5OGQ4ZDE3MzczNDllMjUxZDE3ZWUxZiIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzcwODg2NDkxLCJleHAiOjE3NzE0OTEyOTF9.uaXt2pIfrxe3MafDh99gmAzVp5p9WZd9vGCC0eC7HTg",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": []
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/products/my",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "v1",
+                "products",
+                "my"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5OGQ4ZDE3MzczNDllMjUxZDE3ZWUxZiIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzcwODg2NDkxLCJleHAiOjE3NzE0OTEyOTF9.uaXt2pIfrxe3MafDh99gmAzVp5p9WZd9vGCC0eC7HTg",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "coverImage",
+                  "type": "file",
+                  "uuid": "c577e4e2-285f-45ef-8063-ea358599be00",
+                  "src": "/C:/Users/Lenovo/Downloads/1-2-fan-png-image.webp"
+                },
+                {
+                  "key": "price",
+                  "value": "10000",
+                  "type": "text",
+                  "uuid": "6cd204b3-b844-487d-b6a7-c4407d39ebc2"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/products/698da11673b782e2687eaa32",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "v1",
+                "products",
+                "698da11673b782e2687eaa32"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete Product",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5OGQ4ZDE3MzczNDllMjUxZDE3ZWUxZiIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzcwODg2NDkxLCJleHAiOjE3NzE0OTEyOTF9.uaXt2pIfrxe3MafDh99gmAzVp5p9WZd9vGCC0eC7HTg",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "coverImage",
+                  "type": "file",
+                  "uuid": "c577e4e2-285f-45ef-8063-ea358599be00",
+                  "src": "/C:/Users/Lenovo/Downloads/1-2-fan-png-image.webp"
+                },
+                {
+                  "key": "price",
+                  "value": "10000",
+                  "type": "text",
+                  "uuid": "6cd204b3-b844-487d-b6a7-c4407d39ebc2"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/products/698da11673b782e2687eaa32",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "v1",
+                "products",
+                "698da11673b782e2687eaa32"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "pending request",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5OGQ4OWVjMjgzZWYxN2YxMGZhNzQyNiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3MDg5MDI0MywiZXhwIjoxNzcxNDk1MDQzfQ.gL_j-A9SuULPVUjCZ_bZi9cWpAJ1MCRwnTEh1EOpFVA",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "",
+                  "value": "",
+                  "type": "text",
+                  "uuid": "db9394d0-d944-4d74-955b-d9364083b54e"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/products/admin/pending",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "v1",
+                "products",
+                "admin",
+                "pending"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Approve Request",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5OGQ4OWVjMjgzZWYxN2YxMGZhNzQyNiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3MDg5MDI0MywiZXhwIjoxNzcxNDk1MDQzfQ.gL_j-A9SuULPVUjCZ_bZi9cWpAJ1MCRwnTEh1EOpFVA",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "",
+                  "value": "",
+                  "type": "text",
+                  "uuid": "db9394d0-d944-4d74-955b-d9364083b54e"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/products/admin/698da4c873b782e2687eaa40/approve",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "v1",
+                "products",
+                "admin",
+                "698da4c873b782e2687eaa40",
+                "approve"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "All Request (Admin)",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5OGQ4OWVjMjgzZWYxN2YxMGZhNzQyNiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3MDg5MDI0MywiZXhwIjoxNzcxNDk1MDQzfQ.gL_j-A9SuULPVUjCZ_bZi9cWpAJ1MCRwnTEh1EOpFVA",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "",
+                  "value": "",
+                  "type": "text",
+                  "uuid": "db9394d0-d944-4d74-955b-d9364083b54e"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/products/admin/all",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "v1",
+                "products",
+                "admin",
+                "all"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reject Request",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5OGQ4OWVjMjgzZWYxN2YxMGZhNzQyNiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3MDg5MDI0MywiZXhwIjoxNzcxNDk1MDQzfQ.gL_j-A9SuULPVUjCZ_bZi9cWpAJ1MCRwnTEh1EOpFVA",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"reason\":\"image is not match with tublelight\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/products/admin/698da54e73b782e2687eaa44/reject",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "v1",
+                "products",
+                "admin",
+                "698da54e73b782e2687eaa44",
+                "reject"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetPublicallyApprovedRequest",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/products/public",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "v1",
+                "products",
+                "public"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
